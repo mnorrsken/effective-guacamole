@@ -181,19 +181,26 @@ const form = reactive({
   confirmPassword: ''
 });
 
-const validation = computed(() => ({
-  emailValid: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email),
-  passwordValid: form.password.length >= 8,
-  passwordsMatch: form.password === form.confirmPassword,
-  isValid: false
-}));
+const validation = computed(() => {
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
+  const passwordValid = form.password.length >= 8;
+  const passwordsMatch = form.password === form.confirmPassword;
+  
+  return {
+    emailValid,
+    passwordValid,
+    passwordsMatch,
+    isValid: emailValid && passwordValid && passwordsMatch
+  };
+});
 
-// Update isValid when validation changes
+// Watch validation changes
 watch(
-  () => validation.value,
-  (val) => {
-    validation.value.isValid = 
-      val.emailValid && val.passwordValid && val.passwordsMatch;
+  () => validation.value.isValid,
+  (isValid) => {
+    if (isValid) {
+      console.log('Form is valid!');
+    }
   }
 );
 ```

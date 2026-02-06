@@ -300,23 +300,19 @@ export function watch(source, callback) {
  * @param {Function} fn - The function containing state updates
  */
 export function batch(fn) {
-  const updates = [];
-  const originalTrigger = trigger;
+  // Start batching mode
+  const wasFlushing = isFlushing;
+  isFlushing = true;
   
-  // Override trigger to collect updates
-  global.trigger = (target, key) => {
-    updates.push({ target, key });
-  };
-  
+  // Execute the function
   fn();
   
-  // Restore original trigger
-  global.trigger = originalTrigger;
-  
-  // Execute all triggers
-  updates.forEach(({ target, key }) => {
-    trigger(target, key);
-  });
+  // Flush all queued effects if we weren't already flushing
+  if (!wasFlushing) {
+    flushQueue();
+  } else {
+    isFlushing = false;
+  }
 }
 
 // Export all functions as default object too
