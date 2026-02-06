@@ -1,0 +1,26 @@
+{
+  "name": "reactiveflow",
+  "version": "1.0.0",
+  "description": "A lightweight reactive state management framework with computed properties and effects",
+  "main": "dist/index.js",
+  "module": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "build": "node build.js",
+    "example": "node examples/counter.js"
+  },
+  "keywords": [
+    "reactive",
+    "state-management",
+    "computed",
+    "effects",
+    "lightweight",
+    "framework"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
